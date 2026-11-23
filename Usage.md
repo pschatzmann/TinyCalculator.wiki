@@ -49,3 +49,21 @@ if (r) { /* ok */ }                  // the error code is still checked with the
 ```
 
 The conversion does not check the error code: test `r` (or `r.ok()`) first.
+
+## Defining functions
+
+```cpp
+calc.evaluate("f(x) = x^2 + 1");      // defines f; the result has no value
+auto r = calc.evaluate("f(3)");       // r.value == 10
+calc.hasFunction("f");                 // true
+calc.define("g(a, b) = a*b");          // same as evaluate() for a definition
+calc.clearFunctions();
+```
+
+`isDefinition(text)` tells whether a text is a definition, and `functionCount()`
+gives the number of defined functions. `define()` returns an error for an
+invalid definition, for example `Error::ReservedName` for `sin(x) = x`.
+
+Functions are stored in the calculator, so a program compiled with `compile()`
+can call them, and `run()` uses the current bodies.
+

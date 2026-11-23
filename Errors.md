@@ -13,4 +13,5 @@ description.
 | `Domain` | argument outside the function's domain (e.g. `sqrt(-1)`, `ln(0)`) |
 | `Overflow` | result too large for the number type |
 | `TooComplex`, `NestingTooDeep` | expression exceeds the configured limits |
-| `TooManyVariables`, `InvalidName`, `ReservedName` | variable table errors |
+| `TooManyVariables`, `InvalidName`, `ReservedName` | variable and function name errors |
+| `TooManyFunctions` | more user-defined functions than `TINYCALC_MAX_FUNCTIONS` |

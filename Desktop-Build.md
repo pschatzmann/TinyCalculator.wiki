@@ -15,7 +15,7 @@ GUI needs SDL2 installed.
 | `test_gui` | GUI key logic and drawing tests (needs `TINYCALC_BUILD_GUI`) |
 | `tinycalc_repl` | Interactive C++ calculator in the terminal |
 | `tinycalc_basic` | `examples/Basic/Basic.ino` built for the desktop |
-| `tinycalc_gui` | `examples/Gui/Gui.ino` in a 240x320 SDL2 window (needs `TINYCALC_BUILD_GUI`) |
+| `tinycalc_gui` | `examples/Gui/Gui.ino` in a 240x320 SDL2 window with all screens enabled (needs `TINYCALC_BUILD_GUI`) |
 
 ```sh
 ./build/examples/tinycalc_gui      # opens the calculator window

@@ -66,7 +66,25 @@ Smaller areas still lay out, but the key labels no longer fit on the keys.
 
 ## Screens
 
-All keypad pages, shown at the same size:
+By default the calculator shows only the **Basic** keypad. The other screens
+are switched on one by one with the `GuiScreen` enum:
+
+```cpp
+calculatorGui.enable(GuiScreen::Trig);     // trigonometric functions page
+calculatorGui.enable(GuiScreen::Math);     // roots, logarithms, rounding, ...
+calculatorGui.enable(GuiScreen::Special);  // gamma, erf, comb, perm
+calculatorGui.enable(GuiScreen::Units);    // units, "to" conversions, user functions
+calculatorGui.enable(GuiScreen::Plot);     // plotting (Plot key and x key on Basic)
+calculatorGui.enableAll();                 // all of the above
+calculatorGui.isEnabled(GuiScreen::Plot);  // true
+```
+
+The page key (top-left) appears once an extra page is enabled, and it
+cycles only through the enabled pages. Keys of disabled screens are not
+shown. The Plot key appears on the Basic page (replacing `pi` and `,`) and on
+the Special page when the Plot screen is enabled.
+
+The pages, shown at the same size:
 
 <table>
 <tr>
@@ -102,23 +120,43 @@ A name followed by a digit, a name or `(` gets an explicit `*`, so `pi` then
 A swipe works wherever it starts, including on a key. Pages wrap around, the
 same as the **page** key.
 
+## Units and functions
+
+The **Units** page has the unit keys (`m`, `km`, `mi`, `kg`, `lb`, `s`, `min`,
+`h`, ...), the temperature units (`degC`, `degF`, `K`) and **to**, and the function
+keys `f`, `p`, `q`, `r`. To define a function, type its header, press **:=**
+and type the body, then press **=**:
+
+```
+f(x) :=  x ^ 2     then  =   →  "f defined"
+f(3) =                       →  9
+```
+
+Units and conversions work as on the keypad: `5 km to m` gives 5000.
+
+After **to**, only the units of the same kind as the source stay active. The
+others are faded (`5 km to` leaves the length units active, `100 degC to` the
+temperature units). Once the target unit is typed, the conversion is complete
+and the unit keys are faded.
+
 ## Keypad
 
-The keypad has four pages. The top-left key shows the current page name
-(`Basic`, `Trig`, `Math`, `Special`) and switches to the next page.
+The top-left key shows the current page name and switches to the next enabled page.
 
-| Page | Keys |
-|------|------|
-| Basic | digits, `+ - * / ^ %`, `!`, `( ) ,`, `ans`, `pi`, `=`, `C`, `DEL`, `RAD`/`DEG` |
-| Trig | `sin cos tan asin acos atan atan2 sec csc cot asec acsc acot sinh cosh tanh asinh acosh atanh deg rad e tau phi` |
-| Math | `sqrt cbrt root pow exp exp2 expm1 ln log log2 log10 abs floor ceil round trunc frac sign mod hypot clamp min max sum avg gcd lcm` |
-| Special | `gamma fact erf erfc comb perm`, `! % ( ) , ans pi e tau phi ^`, `Plot`, `x` |
+| Screen | Keys |
+|--------|------|
+| Basic (always) | digits, `+ - * / ^ %`, `!`, `( ) ,`, `ans`, `pi`, `=`, `C`, `DEL`, `RAD`/`DEG` |
+| `GuiScreen::Trig` | `sin cos tan asin acos atan atan2 sec csc cot asec acsc acot sinh cosh tanh asinh acosh atanh deg rad e tau phi` |
+| `GuiScreen::Math` | `sqrt cbrt root pow exp exp2 expm1 ln log log2 log10 abs floor ceil round trunc frac sign mod hypot clamp min max sum avg gcd lcm` |
+| `GuiScreen::Special` | `gamma fact erf erfc comb perm`, `! % ( ) , ans pi e tau phi ^`, `x`, and `Plot` with the Plot screen |
+| `GuiScreen::Units` | unit keys, `to`, `degC degF K`, the function keys `f p q r`, `x`, `:=`, `=` |
+| `GuiScreen::Plot` | the Plot key (Basic page) and the plot screen |
 
-Every function and constant of the library has a key.
+Every function and constant of the library has a key on one of these screens.
 
 ## Plotting
 
-`x` enters the variable x. `Plot` samples the current expression as a
+Needs the Plot screen (`GuiScreen::Plot`). `x` enters the variable x. `Plot` samples the current expression as a
 function of x and shows it in a chart with the formula as title. The range
 of x is given by the **From** and **To** fields (default -10 and 10). Points
 where the expression is undefined (for example `sqrt(x)` for negative x) are
