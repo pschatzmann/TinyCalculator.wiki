@@ -12,7 +12,7 @@ auto r = calc.evaluate("sin(pi/6) + x^3");   // r.value == 8.5
 if (r) {
   Serial.println(r.value);
 } else {
-  Serial.println(errorText(r.error));  // r.errorPos gives the position
+  Serial.println(errorTextFlash(r.error));  // r.errorPos gives the position
 }
 
 calc.evaluate("y = 4*x");   // assignment
