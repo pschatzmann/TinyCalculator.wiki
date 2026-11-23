@@ -139,6 +139,13 @@ others are faded (`5 km to` leaves the length units active, `100 degC to` the
 temperature units). Once the target unit is typed, the conversion is complete
 and the unit keys are faded.
 
+<table>
+<tr>
+<td align="center"><img src="images/gui-units-rest.png" width="240" alt="Units page"><br><b>Units</b></td>
+<td align="center"><img src="images/gui-units-to.png" width="240" alt="Units page after 5 km to"><br><b>After <code>5 km to</code></b></td>
+</tr>
+</table>
+
 ## Keypad
 
 The top-left key shows the current page name and switches to the next enabled page.
