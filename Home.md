@@ -1,1 +1,8 @@
-Welcome to the TinyCalculator wiki!
+- [Usage](Usage): the API, assignments, compile and run
+- [Syntax](Syntax): operators, precedence, implicit multiplication
+- [Functions](Functions): all functions and constants
+- [Errors](Errors): error codes and error positions
+- [Configuration](Configuration): size limits and macros
+- [Calculator GUI](Calculator-GUI): the optional keypad
+- [Desktop build](Desktop-Build): CMake, tests and examples
+- [Notes](Notes): limitations and tips
